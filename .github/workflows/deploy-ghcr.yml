@@ -2,16 +2,6 @@ name: "Deploy (GHCR)"
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'DevCraftAspire.ApiService/**'
-      - 'DevCraftAspire.Web/**'
-      - 'DevCraftAspire.ServiceDefaults/**'
-      - 'global.json'
-      - 'nuget.config'
-      - '.github/workflows/deploy-ghcr.yml'
 
 permissions:
   contents: read
