@@ -9,6 +9,7 @@ A set of projects that test various Telerik and Kendo components in Microsoft's 
 | Build | [![build](https://github.com/LanceMcCarthy/DevCraftAspire/actions/workflows/build.yml/badge.svg)](https://github.com/LanceMcCarthy/DevCraftAspire/actions/workflows/build.yml) |
 | Deploy (Docker and Azure) | [![](https://github.com/LanceMcCarthy/DevCraftAspire/actions/workflows/deploy.yml/badge.svg?branch=release)](https://github.com/LanceMcCarthy/DevCraftAspire/actions/workflows/deploy.yml) |
 | Deploy (Azure Only) | [![](https://github.com/LanceMcCarthy/DevCraftAspire/actions/workflows/deploy-azureonly.yml/badge.svg?branch=release)](https://github.com/LanceMcCarthy/DevCraftAspire/actions/workflows/deploy-azureonly.yml) |
+| Deploy (GHCR) | [![](https://github.com/LanceMcCarthy/DevCraftAspire/actions/workflows/deploy-ghcr.yml/badge.svg)](https://github.com/LanceMcCarthy/DevCraftAspire/actions/workflows/deploy-ghcr.yml) |
 
 ### Project Structure
 
@@ -38,6 +39,17 @@ If launching with `aspire run` directly, use Aspire CLI 17.0.0.
 ApiService and Web run as local .NET processes, not in the Redis and Seq containers.
 They require the .NET 11 SDK/runtime to be available to the launching terminal or IDE;
 running containers alone does not confirm that these prerequisites are installed.
+
+## GHCR Deployment
+
+The `deploy-ghcr.yml` workflow runs manually or when application files change on `main`.  It uses .NET SDK container publishing and the projects' Skia-enabled base image, without Dockerfiles, Azure provisioning, or publishing the AppHost. Both images support `linux/amd64` and `linux/arm64`:
+
+| Image | Portainer tag |
+|-------|---------------|
+| `ghcr.io/lancemccarthy/devcraftaspire-apiservice` | `latest` |
+| `ghcr.io/lancemccarthy/devcraftaspire-web` | `latest` |
+
+> Each image also gets a `YYYY.MM.DD.RUN_NUMBER.RUN_ATTEMPT` tag.
 
 ## Screenshots
 
