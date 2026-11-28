@@ -18,7 +18,7 @@ A set of projects that test various Telerik and Kendo components in Microsoft's 
 - `DevCraftAspire.AppHost`: The Aspire apphost project.
 
 > [!NOTE]
-> The uses a custom base image `lancemccarthy/skia-aspnet:10.0`, built by [LanceMcCarthy/BaseImages](https://github.com/LanceMcCarthy/BaseImages), is simply a copy of *mcr.microsoft.com/dotnet/aspnet:10.0* with **libfontconfig1** and **libfreetype6** preinstalled.
+> The solution uses a custom base image, `lancemccarthy/skia-aspnet:11.0`, built by [LanceMcCarthy/BaseImages](https://github.com/LanceMcCarthy/BaseImages). It is a copy of *mcr.microsoft.com/dotnet/aspnet:11.0* with **libfontconfig1** and **libfreetype6** preinstalled.
 
 ## Screenshots
 

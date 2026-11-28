@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "DevCraftAspire.AppHost/DevCraftAspire.AppHost.csproj"
+  },
+  "features": {
+    "publishCommandEnabled": true
+  }
+}

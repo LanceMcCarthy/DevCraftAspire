@@ -1,15 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <ContainerBaseImage>docker.io/lancemccarthy/skia-aspnet:10.0</ContainerBaseImage>
+    <ContainerBaseImage>docker.io/lancemccarthy/skia-aspnet:11.0</ContainerBaseImage>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.Seq" Version="13.4.3" />
-    <PackageReference Include="Aspire.Seq" Version="13.4.3" />
+    <PackageReference Include="Aspire.Hosting.Seq" Version="17.0.0" />
+    <PackageReference Include="Aspire.Seq" Version="17.0.0" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
     <PackageReference Include="Telerik.Drawing.Skia" Version="19.3.25.1111" />
     <PackageReference Include="Telerik.Reporting.OpenXmlRendering" Version="19.3.25.1111" />
     <PackageReference Include="Telerik.Reporting.Services.AspNetCore" Version="19.3.25.1111" />
