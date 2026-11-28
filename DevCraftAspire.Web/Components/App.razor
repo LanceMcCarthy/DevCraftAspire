@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@inject DevCraftAspire.Web.Clients.ReportsApiClient ReportsClient
+
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -20,29 +22,17 @@
 	
 	@* Javascript for the ReportViewer *@
 	
-	@if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("services__apiservice__https__0")))
-	{
-		<script src="https://localhost:7443/reports/resources/js/telerikReportViewer"></script>
-		<script src="https://localhost:7443/api/reportdesigner/resources/js/telerikReportViewer"></script>
-		<script src="https://localhost:7443/api/reportdesigner/designerresources/js/webReportDesigner/"></script>
-
-	}
-	else
-	{
-		<script src="@(Environment.GetEnvironmentVariable("services__apiservice__https__0"))/reports/resources/js/telerikReportViewer"></script>
-		<script src="@(Environment.GetEnvironmentVariable("services__apiservice__https__0"))/api/reportdesigner/resources/js/telerikReportViewer"></script>
-		<script src="@(Environment.GetEnvironmentVariable("services__apiservice__https__0"))/api/reportdesigner/designerresources/js/webReportDesigner/"></script>
-
-	}
+	<script src="@(ReportsClient.ServiceBaseUrl)/reports/resources/js/telerikReportViewer"></script>
+	<script src="@(ReportsClient.ServiceBaseUrl)/api/reportdesigner/designerresources/js/webReportDesigner/"></script>
 
 	<HeadOutlet />
 </head>
 
 <body>
 	<Routes @rendermode="@RenderMode.InteractiveServer" />
-	<script src="_content/Telerik.WebReportDesigner.Blazor/telerikWebReportDesignerInterop.js" defer></script>
+	<script src="_content/Telerik.WebReportDesigner.Blazor/telerikWebReportDesignerInterop.js"></script>
+	<script src="_content/Telerik.ReportViewer.Blazor/interop.js"></script>
 	<script src="_framework/blazor.web.js"></script>
-	<script src="_content/Telerik.ReportViewer.Blazor/interop.js" defer></script>
 
 </body>
 

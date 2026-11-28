@@ -4,6 +4,7 @@
 		<TargetFramework>net11.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+		<AspireCliInvocationMode>DnxPinned</AspireCliInvocationMode>
 		<UserSecretsId>7a828687-e976-49dd-99b7-a3075e5ba1c4</UserSecretsId>
 	</PropertyGroup>
 

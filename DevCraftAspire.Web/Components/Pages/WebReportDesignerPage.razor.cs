@@ -1,25 +1,24 @@
-﻿using Telerik.WebReportDesigner.Blazor;
+﻿using DevCraftAspire.Web.Clients;
+using Microsoft.AspNetCore.Components;
+using Telerik.WebReportDesigner.Blazor;
 
 namespace DevCraftAspire.Web.Components.Pages
 {
     public partial class WebReportDesignerPage
     {
+        [Inject]
+        private ReportsApiClient ReportsClient { get; set; } = default!;
+
         private string? ApiServiceUrl { get; set; }
         private string TemplateString { get; set; } = string.Empty;
 
-        protected override async Task OnInitializedAsync()
+        protected override void OnInitialized()
         {
-            var rootUrl = "";
-#if DEBUG
-            rootUrl = "https://localhost:7443";
-#elif RELEASE
-        // If we are running in Azure, the final URL will be available in this variable
-        rootUrl = Environment.GetEnvironmentVariable("services__apiservice__https__0");
-#endif
+            var rootUrl = ReportsClient.ServiceBaseUrl;
             this.ApiServiceUrl = $"{rootUrl}/api/reportdesigner";
             this.TemplateString = @$"{rootUrl}/api/reportdesigner/resources/templates/telerikReportViewerTemplate.html";
 
-            await base.OnInitializedAsync();
+            base.OnInitialized();
         }
     }
 }

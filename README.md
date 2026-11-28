@@ -20,6 +20,25 @@ A set of projects that test various Telerik and Kendo components in Microsoft's 
 > [!NOTE]
 > The solution uses a custom base image, `lancemccarthy/skia-aspnet:11.0`, built by [LanceMcCarthy/BaseImages](https://github.com/LanceMcCarthy/BaseImages). It is a copy of *mcr.microsoft.com/dotnet/aspnet:11.0* with **libfontconfig1** and **libfreetype6** preinstalled.
 
+## Running locally
+
+Install the .NET 11 SDK selected by `global.json` (11.0.100) and ensure Docker is running.
+Run `dotnet --version` from the solution directory to confirm SDK selection. Configure your
+Telerik NuGet credentials and license before building.
+
+```sh
+dotnet run --project DevCraftAspire.AppHost
+```
+
+The AppHost uses the Aspire CLI version paired with its hosting package through `dnx`,
+so an older `aspire` executable on `PATH` cannot supply incompatible dashboard or
+orchestration binaries. This also applies to AppHost builds used by IDE launchers.
+If launching with `aspire run` directly, use Aspire CLI 17.0.0.
+
+ApiService and Web run as local .NET processes, not in the Redis and Seq containers.
+They require the .NET 11 SDK/runtime to be available to the launching terminal or IDE;
+running containers alone does not confirm that these prerequisites are installed.
+
 ## Screenshots
 
 Aspire Dashboard

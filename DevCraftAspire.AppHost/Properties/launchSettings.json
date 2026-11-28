@@ -26,6 +26,7 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "DOTNET_ENVIRONMENT": "Development",
+        "ASPIRE_ALLOW_UNSECURED_TRANSPORT": "true",
         "DOTNET_DASHBOARD_OTLP_ENDPOINT_URL": "http://localhost:19188",
         "DOTNET_RESOURCE_SERVICE_ENDPOINT_URL": "http://localhost:20263",
         "Dashboard:Frontend:AuthMode": "BrowserToken",
